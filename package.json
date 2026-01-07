@@ -1,0 +1,31 @@
+{
+  "name": "tpims",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TPIMS - Track & Power Information Management System",
+  "scripts": {
+    "dev": "pnpm --parallel -r dev",
+    "dev:frontend": "pnpm --filter @tpims/frontend dev",
+    "dev:backend": "pnpm --filter @tpims/backend dev",
+    "build": "pnpm --parallel -r build",
+    "build:frontend": "pnpm --filter @tpims/frontend build",
+    "build:backend": "pnpm --filter @tpims/backend build",
+    "lint": "pnpm --parallel -r lint",
+    "typecheck": "pnpm --parallel -r typecheck",
+    "db:seed": "pnpm --filter @tpims/backend db:seed",
+    "db:migrate": "pnpm --filter @tpims/backend db:migrate",
+    "clean": "pnpm --parallel -r clean && rimraf node_modules"
+  },
+  "keywords": [
+    "tpims",
+    "thsr",
+    "railway",
+    "management-system"
+  ],
+  "author": "THSR TPD",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  }
+}

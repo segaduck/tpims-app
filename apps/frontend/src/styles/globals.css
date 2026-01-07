@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* THSR Custom Properties */
+    --thsr-orange-primary: #e63000;
+    --thsr-orange-hover: #c72a00;
+    --thsr-dark-grey: #333333;
+    --thsr-mid-grey: #736756;
+    --thsr-accent-blue: #00a1e6;
+    --thsr-accent-green: #7cc332;
+    --thsr-accent-red: #ef4444;
+    --thsr-accent-yellow: #f4d00c;
+
+    /* shadcn-vue CSS Variables */
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 10 100% 45%; /* THSR Orange */
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 10 100% 45%; /* THSR Orange */
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer components {
+  /* THSR Button Styles */
+  .btn-primary {
+    @apply bg-thsr-orange-primary text-white font-bold rounded-lg px-4 py-2
+           hover:bg-thsr-orange-hover transition-colors duration-200
+           focus:outline-none focus:ring-2 focus:ring-thsr-orange-primary focus:ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply bg-thsr-grey-dark text-white font-bold rounded-lg px-4 py-2
+           hover:bg-thsr-grey-mid transition-colors duration-200
+           focus:outline-none focus:ring-2 focus:ring-thsr-grey-dark focus:ring-offset-2;
+  }
+
+  .btn-outline {
+    @apply border border-gray-300 text-gray-700 font-medium rounded-lg px-4 py-2
+           hover:bg-gray-50 transition-colors duration-200
+           focus:outline-none focus:ring-2 focus:ring-gray-300 focus:ring-offset-2;
+  }
+
+  /* Status Tags */
+  .status-tag {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold;
+  }
+
+  .status-not-started {
+    @apply bg-gray-100 text-gray-600;
+  }
+
+  .status-in-progress {
+    @apply bg-blue-100 text-blue-700;
+  }
+
+  .status-delayed {
+    @apply bg-red-100 text-red-700;
+  }
+
+  .status-completed {
+    @apply bg-green-100 text-green-700;
+  }
+
+  .status-cancelled {
+    @apply bg-yellow-100 text-yellow-700;
+  }
+
+  /* Progress Bar */
+  .progress-bar {
+    @apply h-2 bg-gray-200 rounded-full overflow-hidden;
+  }
+
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-300;
+  }
+
+  /* Card Styles */
+  .stat-card {
+    @apply bg-white rounded-xl shadow-lg p-4 border-l-4 transition-all duration-200
+           hover:translate-y-[-4px] hover:shadow-xl;
+  }
+
+  /* Modal Overlay */
+  .modal-overlay {
+    @apply fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4;
+  }
+
+  .modal-content {
+    @apply bg-white rounded-xl shadow-2xl max-h-[90vh] overflow-auto;
+  }
+
+  /* Category Tag */
+  .category-tag {
+    @apply inline-block px-2 py-0.5 rounded text-xs font-semibold mr-1 mb-1;
+  }
+
+  /* Table Row Hover */
+  .table-row-hover {
+    @apply hover:bg-gray-50 transition-colors duration-150;
+  }
+
+  /* Input Focus */
+  .input-focus {
+    @apply focus:ring-2 focus:ring-thsr-orange-primary focus:border-transparent;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400;
+}

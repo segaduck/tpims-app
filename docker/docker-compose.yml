@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  # Frontend (Vue.js)
+  frontend:
+    build:
+      context: ../apps/frontend
+      dockerfile: ../../docker/Dockerfile.frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_BASE_URL=http://localhost:3000/api
+    volumes:
+      - ../apps/frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+    networks:
+      - tpims-network
+
+  # Backend (Fastify)
+  backend:
+    build:
+      context: ../apps/backend
+      dockerfile: ../../docker/Dockerfile.backend
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - DATABASE_PATH=/app/data/tpims.db
+      - CORS_ORIGIN=http://localhost:5173
+    volumes:
+      - ../apps/backend:/app
+      - /app/node_modules
+      - tpims-data:/app/data
+    networks:
+      - tpims-network
+
+volumes:
+  tpims-data:
+
+networks:
+  tpims-network:
+    driver: bridge
